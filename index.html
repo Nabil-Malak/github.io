@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabil Malak | Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#13131f;
+  --accent:#7c3aed;--accent2:#06b6d4;--accent3:#f59e0b;
+  --text:#f1f5f9;--muted:#94a3b8;--border:rgba(124,58,237,.25);
+  --glow:rgba(124,58,237,.4)
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;cursor:none;overflow-x:hidden}
+body.en{font-family:'Poppins',sans-serif}
+
+/* CUSTOM CURSOR */
+#cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,width .2s,height .2s,background .2s}
+#cursor-ring{position:fixed;width:36px;height:36px;border:2px solid var(--accent2);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .08s,width .2s,height .2s,opacity .2s}
+body:hover #cursor{opacity:1}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.pre-logo{font-size:clamp(3rem,10vw,6rem);font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:logoPulse 1.5s ease-in-out infinite}
+.pre-name{font-size:1.2rem;color:var(--muted);letter-spacing:4px;font-family:'Fira Code',monospace}
+.pre-bar-wrap{width:200px;height:3px;background:rgba(255,255,255,.1);border-radius:50px;overflow:hidden}
+.pre-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:50px;animation:loadBar 2s ease forwards}
+@keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 20px var(--glow))}50%{filter:drop-shadow(0 0 40px var(--glow))}}
+@keyframes loadBar{0%{width:0}100%{width:100%}}
+
+/* MATRIX BG */
+#matrix-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:.07;pointer-events:none}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,15,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:20px;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;transition:.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.3s;border-radius:2px}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.lang-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:7px 18px;border-radius:50px;font-family:inherit;font-size:.85rem;font-weight:700;cursor:none;transition:.3s}
+.lang-btn:hover{opacity:.85;transform:scale(1.05)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:0 5%;position:relative;z-index:1}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,rgba(124,58,237,.12) 0%,rgba(6,182,212,.07) 40%,transparent 70%)}
+.hero-content{position:relative;z-index:1;max-width:750px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.12);border:1px solid var(--border);color:var(--accent2);padding:7px 20px;border-radius:50px;font-size:.85rem;margin-bottom:28px}
+.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:900;line-height:1.15;margin-bottom:20px}
+h1 .name{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.typing-wrap{font-size:1.2rem;color:var(--accent2);font-family:'Fira Code',monospace;margin-bottom:16px;min-height:2rem}
+#typed::after{content:'|';animation:blink 1s infinite}
+.tagline{font-size:1.05rem;color:var(--muted);margin-bottom:36px;max-width:560px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:12px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:none;text-decoration:none;transition:.3s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;box-shadow:0 4px 24px rgba(124,58,237,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(124,58,237,.5)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent2);color:var(--accent2);transform:translateY(-3px)}
+
+/* SECTIONS */
+section{padding:90px 5%;position:relative;z-index:1}
+.sec-header{margin-bottom:50px}
+.sec-tag{font-size:.78rem;color:var(--accent2);font-family:'Fira Code',monospace;letter-spacing:2px;margin-bottom:8px}
+.sec-title{font-size:2rem;font-weight:900}
+.sec-line{width:50px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;margin-top:10px}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-box{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:36px;max-width:760px;font-size:1.05rem;color:var(--muted);line-height:2;box-shadow:0 4px 40px rgba(124,58,237,.08)}
+
+/* PRICING */
+#pricing{background:var(--bg)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;max-width:900px}
+.price-card{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:32px;transition:.3s;position:relative;overflow:hidden}
+.price-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,.05),rgba(6,182,212,.05));opacity:0;transition:.3s}
+.price-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 12px 40px rgba(124,58,237,.2)}
+.price-card:hover::before{opacity:1}
+.price-card.featured{border-color:var(--accent);box-shadow:0 8px 32px rgba(124,58,237,.25)}
+.price-badge{position:absolute;top:16px;left:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:4px 12px;border-radius:50px;font-size:.72rem;font-weight:700}
+.price-icon{font-size:2rem;margin-bottom:14px}
+.price-name{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+.price-amount{font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.price-note{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px}
+.price-features li{font-size:.88rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.price-features li::before{content:'✦';color:var(--accent2);font-size:.7rem;flex-shrink:0}
+
+/* CERTS */
+#certificates{background:var(--bg2)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.cert-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:26px;display:flex;gap:18px;align-items:flex-start;transition:.3s}
+.cert-card:hover{border-color:var(--accent2);transform:translateY(-3px);box-shadow:0 8px 28px rgba(6,182,212,.12)}
+.cert-icon{font-size:2rem;flex-shrink:0;width:52px;height:52px;background:rgba(124,58,237,.12);border-radius:14px;display:flex;align-items:center;justify-content:center}
+.cert-title{font-weight:700;font-size:.98rem;margin-bottom:5px}
+.cert-issuer{color:var(--muted);font-size:.85rem}
+.cert-badge{display:inline-block;margin-top:10px;background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.25);padding:3px 12px;border-radius:50px;font-size:.75rem;font-weight:700}
+
+/* SKILLS */
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.skill-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:24px 16px;text-align:center;transition:.3s}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 28px rgba(124,58,237,.2)}
+.skill-icon{font-size:2.2rem;margin-bottom:10px}
+.skill-name{font-weight:700;font-size:.92rem}
+.skill-bar-wrap{background:rgba(255,255,255,.07);border-radius:50px;height:5px;margin-top:12px;overflow:hidden}
+.skill-bar{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.2s ease}
+
+/* PROJECTS */
+#projects{background:var(--bg2)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.proj-card{background:var(--bg3);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:.3s}
+.proj-card:hover{border-color:var(--accent);transform:translateY(-5px);box-shadow:0 12px 40px rgba(124,58,237,.2)}
+.proj-img{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden}
+.proj-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--bg3))}
+.proj-body{padding:22px}
+.proj-title{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+.proj-desc{color:var(--muted);font-size:.88rem;margin-bottom:16px}
+.proj-tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:rgba(124,58,237,.12);color:var(--accent2);padding:3px 12px;border-radius:50px;font-size:.75rem;font-weight:600;border:1px solid rgba(6,182,212,.2)}
+
+/* CONTACT */
+#contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:760px}
+.contact-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);transition:.3s}
+.contact-card:hover{border-color:var(--accent2);transform:translateY(-3px);box-shadow:0 8px 24px rgba(6,182,212,.15)}
+.contact-icon{font-size:1.6rem;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:rgba(124,58,237,.1);border-radius:12px;flex-shrink:0}
+.contact-label{font-size:.75rem;color:var(--muted)}
+.contact-val{font-weight:700;font-size:.88rem;word-break:break-all}
+
+footer{text-align:center;padding:28px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--border);position:relative;z-index:1}
+footer span.hl{color:var(--accent2);font-weight:700}
+
+/* FADE */
+.fade{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.fade.show{opacity:1;transform:none}
+
+@media(max-width:600px){h1{font-size:2rem}.nav-links{gap:10px}.nav-links a{font-size:.78rem}}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- MATRIX -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo">NM</div>
+  <div class="pre-name">NABIL MALAK</div>
+  <div class="pre-bar-wrap"><div class="pre-bar"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">NM</div>
+  <ul class="nav-links">
+    <li><a href="#about"><span data-ar>من أنا</span><span data-en style="display:none">About</span></a></li>
+    <li><a href="#pricing"><span data-ar>الأسعار</span><span data-en style="display:none">Pricing</span></a></li>
+    <li><a href="#certificates"><span data-ar>شهاداتي</span><span data-en style="display:none">Certs</span></a></li>
+    <li><a href="#skills"><span data-ar>مهاراتي</span><span data-en style="display:none">Skills</span></a></li>
+    <li><a href="#projects"><span data-ar>أعمالي</span><span data-en style="display:none">Projects</span></a></li>
+    <li><a href="#contact"><span data-ar>تواصل</span><span data-en style="display:none">Contact</span></a></li>
+    <li><button class="lang-btn" onclick="toggleLang()">EN</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="badge"><div class="dot"></div><span data-ar>متاح للعمل</span><span data-en style="display:none">Available for work</span></div>
+    <h1><span data-ar>مرحباً، أنا<br></span><span data-en style="display:none">Hi, I'm<br></span><span class="name">Nabil Malak</span></h1>
+    <div class="typing-wrap"><span id="typed"></span></div>
+    <p class="tagline">
+      <span data-ar>أحوّل الأفكار إلى مواقع وتطبيقات بتصميم عصري وتجربة مميزة.</span>
+      <span data-en style="display:none">I turn ideas into websites & apps with modern design and outstanding UX.</span>
+    </p>
+    <div class="btns">
+      <a href="#projects" class="btn btn-primary">🚀 <span data-ar>شوف أعمالي</span><span data-en style="display:none">View My Work</span></a>
+      <a href="#contact" class="btn btn-outline">💬 <span data-ar>تواصل معي</span><span data-en style="display:none">Contact Me</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-header fade">
+    <div class="sec-tag">// ABOUT_ME</div>
+    <div class="sec-title"><span data-ar>من أنا</span><span data-en style="display:none">About Me</span></div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-box fade">
+    <span data-ar>طموحي هو أن أصبح مطورًا محترفًا أقدم أعمالًا مميزة تجمع بين التصميم العصري والأداء القوي، وأسعى دائمًا لاكتساب الخبرة وتطوير مهاراتي في البرمجة وتطوير المواقع.</span>
+    <span data-en style="display:none">My ambition is to become a professional developer delivering outstanding work that combines modern design with powerful performance. I always strive to gain experience and sharpen my skills in programming and web development.</span>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="sec-header fade">
+    <div class="sec-tag">// PRICING</div>
+    <div class="sec-title"><span data-ar>أسعارنا مختلفة</span><span data-en style="display:none">Unique Pricing</span></div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card fade">
+      <div class="price-icon">⚡</div>
+      <div class="price-name"><span data-ar>باقة أساسية</span><span data-en style="display:none">Starter</span></div>
+      <div class="price-amount"><span data-ar>تواصل معي</span><span data-en style="display:none">Contact</span></div>
+      <div class="price-note"><span data-ar>موقع بسيط واحترافي</span><span data-en style="display:none">Simple & professional site</span></div>
+      <ul class="price-features">
+        <li><span data-ar>تصميم متجاوب</span><span data-en style="display:none">Responsive design</span></li>
+        <li><span data-ar>صفحة واحدة</span><span data-en style="display:none">Single page</span></li>
+        <li><span data-ar>تسليم سريع</span><span data-en style="display:none">Fast delivery</span></li>
+      </ul>
+    </div>
+    <div class="price-card featured fade">
+      <div class="price-badge">⭐ <span data-ar>الأشهر</span><span data-en style="display:none">Popular</span></div>
+      <div class="price-icon">🚀</div>
+      <div class="price-name"><span data-ar>باقة احترافية</span><span data-en style="display:none">Professional</span></div>
+      <div class="price-amount"><span data-ar>تواصل معي</span><span data-en style="display:none">Contact</span></div>
+      <div class="price-note"><span data-ar>موقع متكامل ومميز</span><span data-en style="display:none">Full-featured website</span></div>
+      <ul class="price-features">
+        <li><span data-ar>تصميم عصري جذاب</span><span data-en style="display:none">Modern attractive design</span></li>
+        <li><span data-ar>صفحات متعددة</span><span data-en style="display:none">Multiple pages</span></li>
+        <li><span data-ar>لوحة تحكم</span><span data-en style="display:none">Admin dashboard</span></li>
+        <li><span data-ar>دعم فني</span><span data-en style="display:none">Technical support</span></li>
+      </ul>
+    </div>
+    <div class="price-card fade">
+      <div class="price-icon">💎</div>
+      <div class="price-name"><span data-ar>باقة متقدمة</span><span data-en style="display:none">Advanced</span></div>
+      <div class="price-amount"><span data-ar>تواصل معي</span><span data-en style="display:none">Contact</span></div>
+      <div class="price-note"><span data-ar>تطبيق ويب كامل</span><span data-en style="display:none">Full web application</span></div>
+      <ul class="price-features">
+        <li><span data-ar>تطوير شامل</span><span data-en style="display:none">Full development</span></li>
+        <li><span data-ar>قاعدة بيانات</span><span data-en style="display:none">Database integration</span></li>
+        <li><span data-ar>API متكاملة</span><span data-en style="display:none">Full API</span></li>
+        <li><span data-ar>صيانة مستمرة</span><span data-en style="display:none">Ongoing maintenance</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="sec-header fade">
+    <div class="sec-tag">// CERTIFICATES</div>
+    <div class="sec-title"><span data-ar>شهاداتي</span><span data-en style="display:none">My Certificates</span></div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card fade">
+      <div class="cert-icon">🛡️</div>
+      <div>
+        <div class="cert-title"><span data-ar>الأمن السيبراني</span><span data-en style="display:none">Cybersecurity</span></div>
+        <div class="cert-issuer"><span data-ar>أكاديمية سيسكو × وزارة الاتصالات</span><span data-en style="display:none">Cisco Academy × Ministry of Communications</span></div>
+        <span class="cert-badge">✅ <span data-ar>مكتمل</span><span data-en style="display:none">Completed</span></span>
+      </div>
+    </div>
+    <div class="cert-card fade">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-title"><span data-ar>الذكاء الاصطناعي</span><span data-en style="display:none">Artificial Intelligence</span></div>
+        <div class="cert-issuer"><span data-ar>أكاديمية سيسكو</span><span data-en style="display:none">Cisco Academy</span></div>
+        <span class="cert-badge">✅ <span data-ar>مكتمل</span><span data-en style="display:none">Completed</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header fade">
+    <div class="sec-tag">// SKILLS</div>
+    <div class="sec-title"><span data-ar>مهاراتي</span><span data-en style="display:none">My Skills</span></div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade" data-level="90"><div class="skill-icon">🐍</div><div class="skill-name">Python</div><div class="skill-bar-wrap"><div class="skill-bar"></div></div></div>
+    <div class="skill-card fade" data-level="85"><div class="skill-icon">⚙️</div><div class="skill-name">C#</div><div class="skill-bar-wrap"><div class="skill-bar"></div></div></div>
+    <div class="skill-card fade" data-level="80"><div class="skill-icon">🔷</div><div class="skill-name">C++</div><div class="skill-bar-wrap"><div class="skill-bar"></div></div></div>
+    <div class="skill-card fade" data-level="95"><div class="skill-icon">🌐</div><div class="skill-name">HTML</div><div class="skill-bar-wrap"><div class="skill-bar"></div></div></div>
+    <div class="skill-card fade" data-level="75"><div class="skill-icon">🟨</div><div class="skill-name">JavaScript</div><div class="skill-bar-wrap"><div class="skill-bar"></div></div></div>
+    <div class="skill-card fade" data-level="80"><div class="skill-icon">🛡️</div><div class="skill-name"><span data-ar>أمن سيبراني</span><span data-en style="display:none">Cybersecurity</span></div><div class="skill-bar-wrap"><div class="skill-bar"></div></div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-header fade">
+    <div class="sec-tag">// PROJECTS</div>
+    <div class="sec-title"><span data-ar>أعمالي</span><span data-en style="display:none">My Projects</span></div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card fade">
+      <div class="proj-img" style="background:linear-gradient(135deg,#1a0a2e,#2d1260)">🚗</div>
+      <div class="proj-body">
+        <div class="proj-title"><span data-ar>موقع سيارات</span><span data-en style="display:none">Cars Website</span></div>
+        <div class="proj-desc"><span data-ar>موقع متخصص في عرض السيارات بتصميم عصري وتجربة مستخدم مميزة.</span><span data-en style="display:none">A website for displaying cars with a modern design and great user experience.</span></div>
+        <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+      </div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-img" style="background:linear-gradient(135deg,#0a1a2e,#0d3460)">✈️</div>
+      <div class="proj-body">
+        <div class="proj-title"><span data-ar>موقع رحلات</span><span data-en style="display:none">Travel Website</span></div>
+        <div class="proj-desc"><span data-ar>موقع لحجز وعرض الرحلات السياحية بواجهة جذابة وسهلة الاستخدام.</span><span data-en style="display:none">A travel booking website with an attractive and easy-to-use interface.</span></div>
+        <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+      </div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-img" style="background:linear-gradient(135deg,#1a2e0a,#1a4a0d)">💻</div>
+      <div class="proj-body">
+        <div class="proj-title"><span data-ar>مشروع قادم</span><span data-en style="display:none">Coming Soon</span></div>
+        <div class="proj-desc"><span data-ar>مشروع جديد قيد التطوير — ترقبوه!</span><span data-en style="display:none">A new project under development — stay tuned!</span></div>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">C#</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-header fade">
+    <div class="sec-tag">// CONTACT</div>
+    <div class="sec-title"><span data-ar>تواصل معي</span><span data-en style="display:none">Contact Me</span></div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="contact-grid">
+    <a href="https://wa.me/201205968370" target="_blank" class="contact-card fade">
+      <div class="contact-icon">💬</div>
+      <div><div class="contact-label">WhatsApp</div><div class="contact-val">01205968370</div></div>
+    </a>
+    <a href="https://www.facebook.com/share/1D1L9qS51B/" target="_blank" class="contact-card fade">
+      <div class="contact-icon">📘</div>
+      <div><div class="contact-label">Facebook</div><div class="contact-val">Nabil Malak</div></div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span data-ar>صُنع بـ <span class="hl">♥</span> بواسطة <span class="hl">Nabil Malak</span> &copy; 2025</span>
+  <span data-en style="display:none">Made with <span class="hl">♥</span> by <span class="hl">Nabil Malak</span> &copy; 2025</span>
+</footer>
+
+<script>
+// PRELOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const pre = document.getElementById('preloader');
+    pre.style.transition = 'opacity .8s ease';
+    pre.style.opacity = '0';
+    setTimeout(() => pre.style.display = 'none', 800);
+  }, 2200);
+});
+
+// CURSOR
+const cur = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+document.querySelectorAll('a,button,.btn,.skill-card,.proj-card,.cert-card,.price-card,.contact-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.width='20px'; cur.style.height='20px'; cur.style.background='var(--accent2)'; ring.style.width='52px'; ring.style.height='52px'; });
+  el.addEventListener('mouseleave', () => { cur.style.width='12px'; cur.style.height='12px'; cur.style.background='var(--accent)'; ring.style.width='36px'; ring.style.height='36px'; });
+});
+
+// MATRIX
+const canvas = document.getElementById('matrix-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width=window.innerWidth; canvas.height=window.innerHeight; });
+const cols = Math.floor(canvas.width/20);
+const drops = Array(cols).fill(1);
+const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ{}[]<>/\\|=+-*&^%$#@!';
+function drawMatrix() {
+  ctx.fillStyle = 'rgba(10,10,15,.05)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = '#7c3aed'; ctx.font = '14px Fira Code';
+  drops.forEach((y,i) => {
+    const c = chars[Math.floor(Math.random()*chars.length)];
+    ctx.fillText(c, i*20, y*20);
+    if(y*20 > canvas.height && Math.random() > .975) drops[i] = 0;
+    drops[i]++;
+  });
+}
+setInterval(drawMatrix, 50);
+
+// TYPING
+const arTexts = ['مطور ويب 💻','مطور Python 🐍','خبير أمن سيبراني 🛡️','مطور C# ⚙️'];
+const enTexts = ['Web Developer 💻','Python Developer 🐍','Cybersecurity Expert 🛡️','C# Developer ⚙️'];
+let isAr = true, tIdx=0, cIdx=0, deleting=false;
+const typedEl = document.getElementById('typed');
+function type() {
+  const texts = isAr ? arTexts : enTexts;
+  const cur2 = texts[tIdx];
+  if(!deleting) {
+    typedEl.textContent = cur2.substring(0, cIdx+1); cIdx++;
+    if(cIdx === cur2.length) { deleting=true; setTimeout(type,1800); return; }
+  } else {
+    typedEl.textContent = cur2.substring(0, cIdx-1); cIdx--;
+    if(cIdx === 0) { deleting=false; tIdx=(tIdx+1)%texts.length; }
+  }
+  setTimeout(type, deleting?60:100);
+}
+type();
+
+// LANG
+function toggleLang() {
+  isAr = !isAr;
+  const html = document.documentElement;
+  const btn = document.querySelector('.lang-btn');
+  html.setAttribute('lang', isAr?'ar':'en');
+  html.setAttribute('dir', isAr?'rtl':'ltr');
+  document.body.classList.toggle('en', !isAr);
+  btn.textContent = isAr?'EN':'AR';
+  document.querySelectorAll('[data-ar]').forEach(e=>e.style.display=isAr?'':'none');
+  document.querySelectorAll('[data-en]').forEach(e=>e.style.display=isAr?'none':'');
+  tIdx=0; cIdx=0; deleting=false;
+}
+
+// SCROLL FADE + SKILL BARS
+const obs = new IntersectionObserver(els => {
+  els.forEach(el => {
+    if(el.isIntersecting) {
+      el.target.classList.add('show');
+      const bar = el.target.querySelector('.skill-bar');
+      if(bar) { const lvl = el.target.dataset.level||'80'; setTimeout(()=>bar.style.width=lvl+'%',200); }
+    }
+  });
+}, {threshold:.15});
+document.querySelectorAll('.fade').forEach(e=>obs.observe(e));
+</script>
+</body>
+</html>
